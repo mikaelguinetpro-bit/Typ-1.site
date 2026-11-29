@@ -2,6 +2,13 @@
 
 Chaque IA ajoute une entrée **en haut**, à chaque intervention (voir `AGENTS.md`).
 
+## 2026-11-29 — Claude — claude/ouverture-2027 — Pause : ouverture prochaine en 2027
+- **Décision de Ritukah (29/11/2026)** : la campagne du solstice est mise en pause. Plus de décompte ; à la place, « Ouverture prochaine en 2027 ». Si 2027 ne se fait pas, on passera à 2028.
+- Le gardien n'a plus de date dans le code : le rideau reste baissé tant que personne n'en fixe une (variable `*_OPENING_AT`, au plus tôt le 1er janvier 2027, ou `*_OPEN_NOW=1`). Une date de 2026 restée dans les réglages est ignorée.
+- La Révélation (lotus/revelation.js) n'est plus chargée par les pages ; le script reste dans le dépôt, en sommeil.
+- L'essence de la campagne est gardée dans le projet BNM1.Agency (claude/campagne-solstice-en-sommeil.md), pour la refaire plus tard.
+- `bientot.html` / `bientot.js` : le feu couve sous la cendre, plus de décompte (9 langues, année dans OUVERTURE). Tests du rideau réécrits.
+
 ## 2026-11-22 — Claude — claude/adresse-typ-1-site — www.typ-1.site
 - Typ-1 a son nom de domaine : **www.typ-1.site** (typ-1.site redirige vers www). Aperçu du lien de `index.html`, clé d'aperçu (`middleware.js`, README) et `scripts/tester_rideau.mjs` passent à la nouvelle adresse.
 - `bientot.html` reçoit ses balises d'aperçu (poster du feu, déjà public) : un lien partagé avant le 21 décembre s'affiche avec son image.

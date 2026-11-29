@@ -1,18 +1,26 @@
 // Rideau d'ouverture de Typ-1 (Vercel Routing Middleware), comme sur Nebula, Atlas.sea et Hasta La Vista.
 //
-// Jusqu'au lundi 21 décembre 2026 à 00:00, heure de Paris (= 20 déc. 23:00 UTC),
-// les visiteurs voient seulement /bientot.html, avec le décompte. La recherche du feu (/api/) est fermée.
+// Jusqu'à l'ouverture (prochaine ouverture : 2027), les visiteurs voient seulement
+// /bientot.html. La recherche du feu (/api/) est fermée.
 // Ritukah garde l'accès complet grâce à une clé secrète :
 //   1. sur Vercel, variable d'environnement TYP1_PREVIEW_KEY = une longue phrase secrète (16 caractères au moins) ;
 //   2. il ouvre une fois https://www.typ-1.site/?cle=<la phrase> ;
 //   3. un cookie retient la clé 60 jours sur cet appareil.
-// À l'heure dite, le rideau se lève tout seul pour tout le monde : rien à faire.
-// Pour ouvrir plus tôt : TYP1_OPEN_NOW=1 sur Vercel, puis redéployer.
+// Une fois une date d'ouverture fixée, le rideau se lève tout seul à cette heure.
 //
 // Pas de bibliothèque : « laisser passer » et « montrer une autre page » s'écrivent avec les en-têtes
 // que Vercel lit (x-middleware-next, x-middleware-rewrite). Pas de package.json : api/feu.js reste tel quel.
 
-export const OPEN_AT = Date.UTC(2026, 11, 20, 23, 0, 0); // 21 déc. 2026 00:00 à Paris
+// Le 29/11/2026, Ritukah a reporté l'ouverture : prochaine ouverture en 2027.
+// Plus de date dans le code : le rideau reste baissé tant que personne n'en fixe une.
+// Pour ouvrir : TYP1_OPENING_AT (date ISO, au plus tôt le 1er janvier 2027) ou TYP1_OPEN_NOW=1
+// sur Vercel, puis redéployer. Une date de 2026 restée dans les réglages est ignorée :
+// rien ne s'ouvre par accident.
+const AU_PLUS_TOT = Date.UTC(2027, 0, 1);
+export function dateOuverture(env = process.env) {
+  const t = Date.parse(env.TYP1_OPENING_AT || '');
+  return Number.isFinite(t) && t >= AU_PLUS_TOT ? t : null;
+}
 const COOKIE = 'typ1_preview';
 // Seulement ce dont la page d'attente a besoin (et l'image d'aperçu des liens).
 // Tout le reste de /assets/ — les sons, la voix, les vidéos d'introduction — reste derrière le rideau.
@@ -49,7 +57,8 @@ function readCookie(request, name) {
 }
 
 export async function gate(request, now) {
-  if (now >= OPEN_AT || process.env.TYP1_OPEN_NOW === '1') return laisserPasser();
+  const ouverture = dateOuverture();
+  if ((ouverture !== null && now >= ouverture) || process.env.TYP1_OPEN_NOW === '1') return laisserPasser();
 
   const url = new URL(request.url);
   if (ALWAYS_PUBLIC.some((re) => re.test(url.pathname))) return laisserPasser();
@@ -75,7 +84,7 @@ export async function gate(request, now) {
   }
 
   if (url.pathname.startsWith('/api/')) {
-    return new Response(JSON.stringify({ erreur: 'Typ-1 ouvre le 21 décembre.' }), {
+    return new Response(JSON.stringify({ erreur: 'Typ-1 ouvrira en 2027.' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '86400' },
     });
