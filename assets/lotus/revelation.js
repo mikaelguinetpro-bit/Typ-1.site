@@ -1,4 +1,8 @@
 /*
+ * EN SOMMEIL depuis le 29/11/2026 : Ritukah a reporté l'ouverture (prochaine ouverture : 2027).
+ * Aucune page ne charge plus ce script. Pour le rallumer : changer REVELATION et les jours
+ * ci-dessous, puis remettre la balise <script> dans les pages.
+ *
  * La Révélation — le décompte commun aux quatre sites offerts.
  *
  * Décidé par Ritukah le 21/11/2026 : l'association qui porte les quatre sites

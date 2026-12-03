@@ -26,3 +26,6 @@ html[dir="rtl"] .voile-decompte{flex-direction:row-reverse}
 html[lang="ar"] .voile-ligne,html[lang="hi"] .voile-ligne,html[lang="bn"] .voile-ligne,html[lang="zh"] .voile-ligne{font-style:normal}
 @keyframes souffle{50%{transform:scale(1.04);box-shadow:0 0 90px rgba(255,140,40,.6)}}
 @media (prefers-reduced-motion:reduce){.voile-logo{animation:none}.feu{display:none}}
+
+/* 29/11/2026 : plus de décompte, l'annonce de l'année devient le message principal. */
+.voile-date{font-size:clamp(1.35rem,3.6vw,1.9rem);letter-spacing:.03em;margin:14px 0 18px}
